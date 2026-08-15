@@ -1,0 +1,322 @@
+/* ============================================
+   Avighna Ganesh Babu — personal site styles
+   ============================================
+   Palette:
+     --bg          page background, pale sage-white paper
+     --ink         primary text, deep green-black
+     --muted       secondary text, grey-green
+     --accent      forest green, used sparingly
+     --accent-soft pale sage, borders / fills
+     --edit        dashed amber used only to flag editable copy
+   Type:
+     display  "Fraunces"        — name, page titles
+     body     "Inter"           — running text
+     mono     "IBM Plex Mono"   — nav, dates, labels
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #f4f5f0;
+  --paper: #fbfbf8;
+  --ink: #1e2a23;
+  --muted: #62695f;
+  --accent: #3f6b52;
+  --accent-soft: #dce3da;
+  --edit: #b3812f;
+  --edit-bg: #faf3e6;
+
+  --max-width: 720px;
+  --gap: 1.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- layout shell ---------- */
+
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
+}
+
+/* ---------- top nav ---------- */
+
+header.site-header {
+  border-bottom: 1px solid var(--accent-soft);
+  margin-bottom: 3.5rem;
+}
+
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.wordmark {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+nav.site-nav {
+  display: flex;
+  gap: 1.75rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+nav.site-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  position: relative;
+  padding-bottom: 0.2rem;
+}
+
+nav.site-nav a:hover {
+  color: var(--ink);
+}
+
+nav.site-nav a:focus-visible,
+.wordmark:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+nav.site-nav a[aria-current="page"] {
+  color: var(--accent);
+}
+
+nav.site-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.35rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* ---------- hero (intro page) ---------- */
+
+.hero {
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 0.9rem;
+}
+
+h1.name {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  line-height: 1.05;
+  margin: 0 0 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+h1.name em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.signature-rule {
+  width: 64px;
+  height: auto;
+  display: block;
+  margin: 1.6rem 0 1.8rem;
+  color: var(--accent);
+}
+
+.intro-copy {
+  font-size: 1.08rem;
+  color: var(--ink);
+  max-width: 56ch;
+}
+
+.intro-copy p {
+  margin: 0 0 1.1rem;
+}
+
+/* ---------- editable-copy flag ----------
+   Wrap any placeholder text in .editable so it's visibly
+   marked in the browser AND easy to grep for in the code.
+   Delete the class (and this comment) once you've written
+   your own copy — see the HTML for a plain <!-- EDIT ME --> marker too. */
+
+.editable {
+  background: var(--edit-bg);
+  border-left: 3px solid var(--edit);
+  padding: 0.9rem 1.1rem;
+  border-radius: 2px;
+}
+
+.editable-tag {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--edit);
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- section scaffolding (experiences / projects) ---------- */
+
+.page-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 4.5vw, 2.4rem);
+  margin: 0 0 0.5rem;
+}
+
+.page-intro {
+  color: var(--muted);
+  margin: 0 0 3rem;
+  max-width: 56ch;
+}
+
+.entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.entry {
+  border: 1px solid var(--accent-soft);
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 1.5rem 1.6rem;
+}
+
+.entry-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+
+.entry-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.entry-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.entry-subtitle {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0 0 0.8rem;
+}
+
+.entry-body {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.entry-body ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.entry-body li {
+  margin-bottom: 0.35rem;
+}
+
+.entry.template {
+  border-style: dashed;
+  border-color: var(--edit);
+  background: var(--edit-bg);
+}
+
+.entry.template .entry-title,
+.entry.template .entry-subtitle,
+.entry.template .entry-body {
+  color: var(--ink);
+}
+
+.empty-note {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ---------- footer ---------- */
+
+footer.site-footer {
+  max-width: var(--max-width);
+  margin: 4rem auto 0;
+  padding: 1.5rem;
+  border-top: 1px solid var(--accent-soft);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 520px) {
+  .nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+  nav.site-nav {
+    gap: 1.2rem;
+  }
+}

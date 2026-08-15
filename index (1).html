@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avighna Ganesh Babu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="wordmark" href="index.html">Avighna Ganesh Babu</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Intro</a>
+      <a href="experiences.html">Experience</a>
+      <a href="projects.html">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <p class="eyebrow">Hello, I'm</p>
+    <h1 class="name">Avighna <em>Ganesh Babu</em></h1>
+
+    <svg class="signature-rule" viewBox="0 0 64 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M1 8C6 2 11 2 16 6C21 10 26 10 31 6C36 2 41 2 46 6C51 10 56 10 61 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+
+    <!-- EDIT ME: swap the paragraph below for your own bio.
+         Keep it short — 2 or 3 sentences is plenty. -->
+    <div class="intro-copy editable">
+      <span class="editable-tag">Edit this bio</span>
+      <p>
+        I'm Avighna, a [your role / field] interested in [a couple of things
+        you care about]. I like building [the kind of things you make] and
+        learning about [a topic you're curious about].
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  © <span id="year"></span> Avighna Ganesh Babu
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

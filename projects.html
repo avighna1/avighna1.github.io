@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Avighna Ganesh Babu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="wordmark" href="index.html">Avighna Ganesh Babu</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Intro</a>
+      <a href="experiences.html">Experience</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <h1 class="page-title">Projects</h1>
+  <p class="page-intro">Things I've built — most recent first.</p>
+
+  <!--
+    HOW TO ADD A PROJECT
+    Copy one <article class="entry"> block, remove the "template" class,
+    and fill in the title / dates / description. Delete this template
+    block once you have real projects in place.
+  -->
+  <div class="entry-list">
+    <article class="entry template">
+      <div class="entry-meta">
+        <h2 class="entry-title">Project name</h2>
+        <span class="entry-date">YYYY</span>
+      </div>
+      <p class="entry-subtitle">Tools / languages used</p>
+      <div class="entry-body">
+        <ul>
+          <li>What the project does, in one line.</li>
+          <li>A link to the repo or a live demo, if you have one.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <p class="empty-note"><!-- Remove this line once you've added real entries --> This page is a template — add your projects above.</p>
+</main>
+
+<footer class="site-footer">
+  © <span id="year"></span> Avighna Ganesh Babu
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
